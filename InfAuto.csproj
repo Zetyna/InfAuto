@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <LangVersion>10.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.0</Version>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <DebugType>embedded</DebugType>
+    <IsPackable>false</IsPackable>
+    <Loader>$(GameDir)/MelonLoader</Loader>
+    <GameLib>$(Loader)/Il2CppAssemblies</GameLib>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(Loader)/net6/MelonLoader.dll" Private="false" />
+    <Reference Include="$(Loader)/net6/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(Loader)/net6/Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(GameLib)/Il2CppGame.dll" Private="false" />
+    <Reference Include="$(GameLib)/Il2CppLowiro.LayerCanvas.Runtime.dll" Private="false" />
+    <Reference Include="$(GameLib)/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(GameLib)/Il2Cppmscorlib.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckEnvironment" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Loader)/net6/MelonLoader.dll')" Text="Use -p:GameDir=... to specify the In Falsus game directory." />
+    <Error Condition="!Exists('$(GameLib)/Il2CppGame.dll')" Text="Start the game with a compatible MelonLoader to generate Il2CppAssemblies first." />
+  </Target>
+</Project>
